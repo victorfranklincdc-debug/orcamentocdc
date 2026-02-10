@@ -1,0 +1,187 @@
+/* ============================= */
+/* ESTILOS DE IMPRESSÃO */
+/* ============================= */
+
+@media print {
+    @page {
+        size: A4 portrait;
+        margin: 0;
+        /* Margem zero para controle total via padding do elemento */
+    }
+
+    /* Esconder tudo por padrão */
+    body {
+        margin: 0;
+        padding: 0;
+        background: white !important;
+        overflow: hidden !important;
+        /* Tentar evitar páginas extras do fluxo normal */
+    }
+
+    /* Permitir overflow no orçamento para que ele possa imprimir */
+    #tela-orcamento {
+        overflow: visible !important;
+    }
+
+    body * {
+        visibility: hidden;
+    }
+
+    /* Mostrar apenas a tela de orçamento e seus filhos */
+    #tela-orcamento,
+    #tela-orcamento * {
+        visibility: visible;
+    }
+
+    /* Posicionar o orçamento no topo, sobrepondo tudo */
+    #tela-orcamento {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 100%;
+        margin: 0 !important;
+        padding: 0 !important;
+        background: white;
+        display: block !important;
+        opacity: 1 !important;
+        /* Garantir opacidade 1 */
+        transform: none !important;
+        /* Remover transformações de animação */
+    }
+
+    #documento-orcamento {
+        box-shadow: none !important;
+        border: none !important;
+        padding: 10mm !important;
+        /* Reduzir margem interna de segurança */
+        margin: 0 !important;
+        width: 100% !important;
+        min-height: 0 !important;
+        /* Remover altura mínima forçada */
+        height: auto !important;
+        overflow: hidden !important;
+        /* Evitar vazamento de conteúdo */
+    }
+
+    /* Ocultar elementos específicos explicitamente */
+    .no-print,
+    nav,
+    header,
+    .stepper-circle,
+    .stepper-line,
+    #tab-form,
+    #btn-voltar-editar,
+    #btn-imprimir,
+    #btn-salvar-pdf {
+        display: none !important;
+    }
+
+    /* Forçar layout horizontal na seção de imagem (ignorar breakpoint mobile) */
+    .print-flex-row {
+        display: flex !important;
+        flex-direction: row !important;
+        border: 1px solid #e2e8f0;
+        /* border-slate-200 */
+        border-radius: 0 0 0.75rem 0.75rem;
+        /* rounded-b-xl */
+    }
+
+    .print-w-half {
+        width: 50% !important;
+    }
+
+    .print-border-r {
+        border-right: 1px solid #f1f5f9 !important;
+        /* border-slate-100 */
+        border-bottom: none !important;
+    }
+
+    /* Ajuste de imagem */
+    img {
+        max-width: 100% !important;
+        page-break-inside: avoid;
+    }
+
+    /* Garantir cores exatas */
+    * {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+    }
+
+    /* Utilitários genéricos de layout para impressão */
+    .print-layout-horizontal {
+        display: flex !important;
+        flex-direction: row !important;
+        width: 100% !important;
+        align-items: flex-end !important;
+        /* Alinhar ao fundo como no design original */
+    }
+
+    .print-w-auto {
+        width: auto !important;
+    }
+
+    .print-grid-cols-2 {
+        display: grid !important;
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    }
+
+    .print-col-span-2 {
+        grid-column: span 2 / span 2 !important;
+    }
+}
+
+/* ============================= */
+/* ANIMAÇÕES */
+/* ============================= */
+
+@keyframes fade-in {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes slide-in-from-bottom {
+    from {
+        transform: translateY(20px);
+        opacity: 0;
+    }
+
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+@keyframes zoom-in {
+    from {
+        transform: scale(0.95);
+        opacity: 0;
+    }
+
+    to {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+.animate-in {
+    animation-duration: 300ms;
+    animation-fill-mode: both;
+}
+
+.fade-in {
+    animation-name: fade-in;
+}
+
+.slide-in-from-bottom-2 {
+    animation-name: slide-in-from-bottom;
+}
+
+.zoom-in-95 {
+    animation-name: zoom-in;
+}
